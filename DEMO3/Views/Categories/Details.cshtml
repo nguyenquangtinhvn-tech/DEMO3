@@ -1,0 +1,68 @@
+﻿@model DEMO3.Models.Category
+
+@{
+    ViewData["Title"] = "Chi tiết danh mục";
+}
+
+<h1>Chi tiết danh mục</h1>
+
+<div>
+    <h4>Thông tin: @Model.CategoryName</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            Tên danh mục
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.CategoryName)
+        </dd>
+        
+        <dt class="col-sm-3">
+            Số lượng sách hiện có
+        </dt>
+        <dd class="col-sm-9">
+            @* Kiểm tra xem danh sách Books có null không trước khi đếm *@
+            @(Model.Books != null ? Model.Books.Count() : 0) cuốn
+        </dd>
+    </dl>
+</div>
+
+<hr />
+<h4>Danh sách sách thuộc nhóm này</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Books != null && Model.Books.Any())
+        {
+            foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.Price.ToString("N0") VNĐ</td>
+                    <td>
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info">Xem</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">Chưa có sách nào trong danh mục này.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model?.CategoryId" class="btn btn-warning">Chỉnh sửa</a>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+</div>

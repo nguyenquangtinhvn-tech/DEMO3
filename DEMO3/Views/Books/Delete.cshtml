@@ -1,0 +1,24 @@
+﻿@using DEMO3.Models
+@model Book
+
+@{
+    ViewData["Title"] = "Xóa sách";
+}
+
+<h1>Xóa sách</h1>
+<h3>Bạn có chắc muốn xóa sách này không?</h3>
+
+<div>
+    @* Sử dụng trực tiếp thuộc tính thay vì dùng Tag Helper cho phần hiển thị *@
+    <h4>@Model?.Title</h4>
+    <p>Tác giả: @Model?.Author</p>
+    <p>Giá: @Model?.Price.ToString("N0") VNĐ</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    @* Thay 'asp-for' bằng 'name' và 'value' thuần túy để tránh Expression Tree *@
+    <input type="hidden" name="Id" value="@Model?.Id" />
+    
+    <input type="submit" value="Xóa" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

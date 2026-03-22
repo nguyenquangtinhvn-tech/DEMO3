@@ -1,0 +1,33 @@
+﻿﻿@using DEMO3.Models
+@model Book
+
+@{
+    // Ép kiểu Model một lần nữa để chắc chắn Razor nhận diện đúng
+    var book = Model as Book;
+}
+
+<h2>Thông tin chi tiết sách</h2>
+<div class="row">
+    <div class="col-md-4">
+        @* Dùng biến book đã ép kiểu *@
+        <img src="~/images/@book?.Image" class="img-fluid border">
+    </div>
+
+    <div class="col-md-8">
+        <h3 class="text-danger">@book?.Title</h3>
+        <p><b>Tác giả:</b> @book?.Author</p>
+        <p>
+            <b>Giá:</b>
+            <span class="text-danger fs-4">
+                @book?.Price.ToString("N0") VNĐ
+            </span>
+        </p>
+        <p>@book?.Description</p>
+        
+        <button class="btn btn-danger">Mua ngay</button>
+        <button class="btn btn-outline-danger">Thêm vào giỏ hàng</button>
+    </div>
+</div>
+<br>
+@* Dùng Html.ActionLink nếu asp-action vẫn báo đỏ *@
+@Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })

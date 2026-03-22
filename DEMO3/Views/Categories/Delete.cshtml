@@ -1,0 +1,49 @@
+﻿@model DEMO3.Models.Category
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<h1>Xóa danh mục</h1>
+
+<div class="alert alert-danger">
+    <h3>Bạn có chắc chắn muốn xóa danh mục này?</h3>
+    <p class="mb-0 text-dark">Lưu ý: Hành động này không thể hoàn tác.</p>
+</div>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            Tên danh mục
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.CategoryName)
+        </dd>
+        
+        <dt class="col-sm-3">
+            Số lượng sách liên quan
+        </dt>
+        <dd class="col-sm-9 text-danger">
+            <strong>@(Model.Books != null ? Model.Books.Count() : 0) cuốn sách</strong>
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        @* Đảm bảo asp-for trỏ đúng vào Primary Key *@
+        <input type="hidden" asp-for="CategoryId" />
+        
+        @if (Model.Books != null && Model.Books.Any())
+        {
+            <div class="alert alert-warning">
+                <strong>Cảnh báo:</strong> Danh mục này đang chứa sách. Bạn nên chuyển sách sang danh mục khác trước khi xóa.
+            </div>
+        }
+
+        <button type="submit" class="btn btn-danger"
+            @(Model.Books != null && Model.Books.Any() ? "disabled" : "")>
+            Xác nhận Xóa
+        </button>
+        <a asp-action="Index" class="btn btn-secondary ml-2">Hủy và quay lại</a>
+    </form>
+</div>
